@@ -1,0 +1,116 @@
+<svg viewBox="0 0 980 468" class="drawing-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="hatchAl" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#38bdf8" stroke-width="0.9" opacity="0.35"/>
+          </pattern>
+          <pattern id="hatchCarrier" width="8" height="8" patternTransform="rotate(135)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#2dd4bf" stroke-width="0.9" opacity="0.38"/>
+          </pattern>
+          <pattern id="hatchSt" width="6" height="6" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#fbbf24" stroke-width="0.9" opacity="0.38"/>
+          </pattern>
+        </defs>
+        <!-- Drawing Border & Grid -->
+        <rect x="12" y="12" width="956" height="444" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.5"/>
+        <text x="24" y="34" fill="#94a3b8" font-family="Iosevka Charon Mono, monospace" font-size="11" font-weight="700">SECTION A-A (LONGITUDINAL Y = 0) — REV 3.0 · SCALE 1:1 (mm)</text>
+
+        <!-- Centerline Z=30 -->
+        <line x1="40" y1="215" x2="645" y2="215" stroke="#fb923c" stroke-width="1" stroke-dasharray="14 4 3 4"/>
+
+        <!-- Motor (-120..-64) -->
+        <rect x="65" y="158" width="90" height="114" fill="rgba(30,41,59,0.75)" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="110" y="219" fill="#cbd5e1" font-family="Iosevka Charon Mono, monospace" font-size="10" text-anchor="middle">NEMA 23</text>
+
+        <!-- Pos 13: Left Sandwich Motor Carrier (-64..-24, 88 mm wide, open window -54..-31, Ø52.1 pilot recess -27.25..-24) -->
+        <path d="M155 155 L219 155 L219 170 L213 170 L213 260 L219 260 L219 275 L155 275 Z" fill="url(#hatchCarrier)" stroke="#2dd4bf" stroke-width="1.5"/>
+        <!-- Open coupling window inside sandwich carrier -->
+        <rect x="170" y="175" width="38" height="80" fill="#070e1c" stroke="#2dd4bf" stroke-width="1" stroke-dasharray="3 2"/>
+        <!-- Jaw Coupling + Red PUR Spider -->
+        <rect x="163" y="191" width="20" height="48" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1"/>
+        <rect x="183" y="191" width="9" height="48" fill="#ef4444" stroke="#fca5a5" stroke-width="1"/>
+        <rect x="192" y="191" width="20" height="48" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1"/>
+
+        <!-- Pos 09: Left Fixed Bearing Plate (-27..0) with Ø52 centering spigot (-27..-24) engaging into Pos 13! -->
+        <path d="M219 155 L257 155 L257 275 L219 275 L219 258 L214 258 L214 172 L219 172 Z" fill="url(#hatchAl)" stroke="#38bdf8" stroke-width="1.5"/>
+        <!-- 2x 7001-B Duplex Bearings + Cap & KM0 -->
+        <rect x="224" y="187" width="26" height="56" fill="url(#hatchSt)" stroke="#fbbf24" stroke-width="1.3"/>
+        <!-- Long M5x80 Sandwich Tie-Bolt axis indicator (-68.9..+11) -->
+        <line x1="146" y1="264" x2="275" y2="264" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="6 2"/>
+
+        <!-- Base Floor (0..240, Z=0..12) -->
+        <rect x="257" y="251" width="320" height="24" fill="url(#hatchAl)" stroke="#38bdf8" stroke-width="1.5"/>
+        <!-- Datum A Line -->
+        <line x1="45" y1="275" x2="625" y2="275" stroke="#2dd4bf" stroke-width="1.4" stroke-dasharray="6 4"/>
+        <text x="112" y="291" fill="#2dd4bf" font-family="Iosevka Charon Mono, monospace" font-size="9.5" text-anchor="middle">+1.8 mm &gt; Datum A</text>
+        <text x="205" y="291" fill="#38bdf8" font-family="Iosevka Charon Mono, monospace" font-size="9" text-anchor="middle">4× M5×80 Tie-Bolts</text>
+
+        <!-- Helical Ball Screw (RH SFU1204) -->
+        <rect x="195" y="205" width="408" height="20" fill="rgba(226,232,240,0.18)" stroke="#e2e8f0" stroke-width="1.4"/>
+        <path d="M262 225 L270 205 M274 225 L282 205 M286 225 L294 205 M298 225 L306 205 M310 225 L318 205 M322 225 L330 205 M334 225 L342 205 M346 225 L354 205 M470 225 L478 205 M482 225 L490 205 M494 225 L502 205 M506 225 L514 205 M518 225 L526 205 M530 225 L538 205 M542 225 L550 205 M554 225 L562 205" stroke="#94a3b8" stroke-width="1"/>
+
+        <!-- Carriage Table + Nut Saddle + SFU1204 Nut -->
+        <rect x="352" y="156" width="132" height="22" fill="rgba(2,132,199,0.45)" stroke="#38bdf8" stroke-width="1.5"/>
+        <rect x="396" y="178" width="32" height="66" fill="url(#hatchAl)" stroke="#38bdf8" stroke-width="1.2"/>
+        <rect x="428" y="185" width="16" height="60" fill="url(#hatchSt)" stroke="#fbbf24" stroke-width="1.3"/>
+        <text x="418" y="149" fill="#38bdf8" font-family="Iosevka Charon Mono, monospace" font-size="10" text-anchor="middle">Usable Stroke 100.0 mm (X=70..170)</text>
+        <text x="436" y="264" fill="#2dd4bf" font-family="Iosevka Charon Mono, monospace" font-size="9.5" text-anchor="middle">+3.0 mm floor clr</text>
+
+        <!-- Floating Bearing Housing (240..258) + 6001 -->
+        <rect x="577" y="155" width="30" height="120" fill="url(#hatchAl)" stroke="#38bdf8" stroke-width="1.5"/>
+        <rect x="583" y="187" width="15" height="56" fill="url(#hatchSt)" stroke="#fbbf24" stroke-width="1.3"/>
+
+        <!-- Cross-Section B-B (Right Panel) -->
+        <line x1="662" y1="24" x2="662" y2="376" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="678" y="34" fill="#94a3b8" font-family="Iosevka Charon Mono, monospace" font-size="11" font-weight="700">SECTION B-B (66 mm TRACK)</text>
+        <!-- Base U-Channel + Outboard Flanges (Y=-54..+54) -->
+        <path d="M702 275 L702 253 L727 253 L727 198 L773 198 L773 248 L867 248 L867 198 L913 198 L913 253 L938 253 L938 275 Z" fill="url(#hatchAl)" stroke="#38bdf8" stroke-width="1.5"/>
+        <!-- Datum B lip (Y=22..27, 5 mm wide!) -->
+        <rect x="867" y="191" width="11" height="7" fill="#2dd4bf" opacity="0.72"/>
+        <!-- 2x MGN12 Rails + MGN12H Blocks shifted outward to Y=±33 (66 mm track!) -->
+        <rect x="734" y="181" width="24" height="17" fill="#cbd5e1" opacity="0.5" stroke="#e2e8f0" stroke-width="1.2"/>
+        <rect x="882" y="181" width="24" height="17" fill="#cbd5e1" opacity="0.5" stroke="#e2e8f0" stroke-width="1.2"/>
+        <!-- Table (96 mm wide, Y=±48) -->
+        <rect x="719" y="155" width="202" height="24" fill="rgba(2,132,199,0.45)" stroke="#38bdf8" stroke-width="1.5"/>
+        <!-- Spindle & Nut in center -->
+        <circle cx="820" cy="215" r="24" fill="none" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <circle cx="820" cy="215" r="11" fill="rgba(226,232,240,0.25)" stroke="#e2e8f0" stroke-width="1.4"/>
+        <!-- Reinforced Limit Bracket (Y=42..58) + M8 Sensor (Y=52) & Extended Trigger Flag (Y=47.5..56.5) -->
+        <rect x="913" y="216" width="33" height="24" fill="rgba(45,212,191,0.16)" stroke="#2dd4bf" stroke-width="1.2"/>
+        <rect x="927" y="183" width="10" height="44" fill="rgba(245,158,11,0.35)" stroke="#fbbf24" stroke-width="1.2"/>
+        <rect x="921" y="160" width="20" height="18" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="820" y="295" fill="#cbd5e1" font-family="Iosevka Charon Mono, monospace" font-size="9.8" text-anchor="middle">Rail Track 66.0 mm (Y=±33) · Table 96.0 mm</text>
+        <text x="820" y="311" fill="#2dd4bf" font-family="Iosevka Charon Mono, monospace" font-size="9.2" text-anchor="middle">Datum B Y=27 · M8 Sensor Y=52 (2.0 mm gap)</text>
+
+        <!-- Interactive Clickable ISO GPS Feature Control Frames -->
+        <g class="dwg-callout">
+          <rect x="132" y="70" width="222" height="24" rx="3" fill="rgba(15,23,42,0.92)" stroke="#38bdf8" stroke-width="1.2"/>
+          <text x="243" y="86" fill="#e0f2fe" font-family="Iosevka Charon Mono, monospace" font-size="9.8" font-weight="700" text-anchor="middle">| ⟂ | 0.01 | A | Ø52 SPIGOT / Ø28 H7</text>
+          <line x1="216" y1="94" x2="216" y2="155" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2"/>
+        </g>
+        <g class="dwg-callout">
+          <rect x="472" y="70" width="174" height="24" rx="3" fill="rgba(15,23,42,0.92)" stroke="#38bdf8" stroke-width="1.2"/>
+          <text x="559" y="86" fill="#e0f2fe" font-family="Iosevka Charon Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">| ◎ | Ø0.02 | C | +0.5</text>
+          <line x1="588" y1="94" x2="590" y2="155" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2"/>
+        </g>
+        <g class="dwg-callout">
+          <rect x="266" y="322" width="154" height="24" rx="3" fill="rgba(15,23,42,0.92)" stroke="#2dd4bf" stroke-width="1.2"/>
+          <text x="343" y="338" fill="#ccfbf1" font-family="Iosevka Charon Mono, monospace" font-size="10" font-weight="700" text-anchor="middle">| ⏥ | 0.01 | DATUM A</text>
+          <line x1="343" y1="322" x2="343" y2="275" stroke="#2dd4bf" stroke-width="1"/>
+        </g>
+        <g class="dwg-callout">
+          <rect x="730" y="70" width="184" height="24" rx="3" fill="rgba(15,23,42,0.92)" stroke="#2dd4bf" stroke-width="1.2"/>
+          <text x="822" y="86" fill="#ccfbf1" font-family="Iosevka Charon Mono, monospace" font-size="9.8" font-weight="700" text-anchor="middle">| ∥ | 0.008 | B (Y=27) | RAIL</text>
+          <line x1="872" y1="94" x2="872" y2="191" stroke="#2dd4bf" stroke-width="1" stroke-dasharray="3 2"/>
+        </g>
+
+        <!-- ISO 7200 Title Block -->
+        <rect x="24" y="384" width="932" height="58" fill="rgba(15,23,42,0.95)" stroke="#38bdf8" stroke-width="1.2"/>
+        <line x1="340" y1="384" x2="340" y2="442" stroke="#38bdf8" stroke-width="1" opacity="0.5"/>
+        <line x1="650" y1="384" x2="650" y2="442" stroke="#38bdf8" stroke-width="1" opacity="0.5"/>
+        <text x="38" y="406" fill="#e2e8f0" font-family="Iosevka Charon Mono, monospace" font-size="11" font-weight="700">PLA-100 v3 · PRECISION LINEAR AXIS</text>
+        <text x="38" y="427" fill="#94a3b8" font-family="Iosevka Charon Mono, monospace" font-size="9.6">Author: Walter Lehn (@xallace) · STEP AP214</text>
+        <text x="356" y="406" fill="#38bdf8" font-family="Iosevka Charon Mono, monospace" font-size="9.6">Fits: Ø52 H7/g6 · Ø28 H7/h6 · Ø12 k5/g6</text>
+        <text x="356" y="427" fill="#94a3b8" font-family="Iosevka Charon Mono, monospace" font-size="9.6">General Tol.: ISO 22081 / ISO 2768-mK</text>
+        <text x="666" y="406" fill="#2dd4bf" font-family="Iosevka Charon Mono, monospace" font-size="9.6" font-weight="700">Sweep Clashes: 0.00 mm³ (X=56..184)</text>
+        <text x="666" y="427" fill="#94a3b8" font-family="Iosevka Charon Mono, monospace" font-size="9.6">Total Mass: 4.608 kg · 21 BOM (174 Solids)</text>
+      </svg>

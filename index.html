@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="vermilion">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/fonts/xallace-type.css">
+  <link rel="stylesheet" href="/design/xallace-ui.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLA-100 Product Definition · MBD &amp; semantic PMI</title>
+  <meta name="description" content="Model-based definition review of the PLA-100 v3 linear axis: semantic characteristics linked to the faces of the published STEP assembly, coverage audit, bill of materials and review exports." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%23111722%22/><path d=%22m6 23 22-13 6 4-22 13zM6 29l22-13 6 4-22 13z%22 fill=%22none%22 stroke=%22%23ff7d61%22 stroke-width=%222%22/></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="header-left">
+        <a href="https://xallace.github.io/#simulations" class="pill-btn back-chip" title="Back to the portfolio">← Portfolio</a>
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="m5 27 29-17 9 5-29 17zM5 34l29-17 9 5-29 17zM5 27v7m9-2v7m29-24v7"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>PLA-100 Product Definition <span class="sub-tag">MBD · SEMANTIC PMI</span></h1>
+          <p class="source-ref">STEP AP214 assembly · 21 positions · 174 solids · 1,887 B-Rep faces · review copy, not a manufacturing release</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <a class="pill-btn" href="https://xallace.github.io/pla-100.html" title="PLA-100 project page: 3D inspector, drawing and sizing">PLA-100 3D CAD ↗</a>
+        <button id="tourBtn" class="pill-btn accent" type="button">▶ Guided tour</button>
+      </div>
+      <nav class="main-tabs" role="tablist" aria-label="Studio views">
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="view-studio" data-tab="studio" type="button">1 · 3D studio</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="view-bom" data-tab="bom" type="button">2 · Parts &amp; BOM</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="view-audit" data-tab="audit" type="button">3 · Coverage audit</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="view-exchange" data-tab="exchange" type="button">4 · Definition &amp; exchange</button>
+      </nav>
+    </header>
+
+    <section id="tourBanner" class="tour-banner hidden" aria-live="polite">
+      <div class="tour-left">
+        <span class="tour-step-badge" id="tourNumber">Stop 1 / 5</span>
+        <div>
+          <h2 class="tour-title" id="tourTitle">Tour stop</h2>
+          <p class="tour-body" id="tourText"></p>
+        </div>
+      </div>
+      <div class="tour-controls">
+        <button id="tourPrev" class="pill-btn" type="button">← Prev</button>
+        <button id="tourNext" class="pill-btn solid" type="button">Next →</button>
+        <button id="tourEnd" class="pill-btn" type="button" title="Close guided tour">✕</button>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <!-- ============ 1 · 3D STUDIO ============ -->
+      <section class="view active" id="view-studio" role="tabpanel">
+        <div class="assembly-strip">
+          <div class="assembly-title">
+            <span class="kicker">PLA-100-00-00 · REV 3.0.0</span>
+            <h2 class="plate-heading large">Modular precision linear axis</h2>
+            <p class="assembly-sub">100 mm usable stroke · SFU1204 right-hand drive · 66 mm rail track</p>
+          </div>
+          <div class="verdict-strip facts" aria-label="Assembly metrics">
+            <div class="verdict-cell"><span class="v-kicker">BOM POSITIONS</span><div class="v-value">21</div></div>
+            <div class="verdict-cell"><span class="v-kicker">STEP SOLIDS</span><div class="v-value">174</div></div>
+            <div class="verdict-cell"><span class="v-kicker">B-REP FACES</span><div class="v-value">1,887</div></div>
+            <div class="verdict-cell"><span class="v-kicker">SOURCE MASS</span><div class="v-value">4.608 <span class="v-unit">kg</span></div></div>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="stage-col">
+            <div class="plate-card viewer-card">
+              <div class="plate-card-head">
+                <span class="plate-fig-label">FIG. 1 · GEOMETRY VIEWPORT</span>
+                <span id="viewScope" class="chip">Assembly</span>
+              </div>
+              <div class="viewtools">
+                <label class="tool-field">View
+                  <select id="orientation" aria-label="Saved orientation">
+                    <option value="iso">Isometric</option><option value="top">Top · XY</option><option value="front">Front · XZ</option><option value="end">Drive end · YZ</option><option value="bottom">Underside</option>
+                  </select>
+                </label>
+                <button id="fitView" class="mini-btn" type="button" title="Fit visible geometry (R)">Fit</button>
+                <button id="edgeToggle" class="mini-btn" type="button" aria-pressed="true" title="Source face boundaries, not triangle wireframes">CAD edges</button>
+                <button id="labelToggle" class="mini-btn" type="button" aria-pressed="true">PMI labels</button>
+                <button id="planeToggle" class="mini-btn" type="button" aria-pressed="false" title="Annotation plane (P)">Annotation plane</button>
+                <button id="sheetBtn" class="mini-btn push" type="button" title="View the published source drawing">Source sheet ↗</button>
+              </div>
+              <div id="viewport" class="viewport" tabindex="0" aria-label="Interactive 3D geometry. Orbit by dragging. Click a face to query its source ID.">
+                <canvas id="sceneCanvas"></canvas>
+                <svg id="leaders" aria-hidden="true"></svg>
+                <div id="tags"></div>
+                <div id="stageMode" class="stage-mode">AP214 <span>/</span> NOMINAL POSE</div>
+                <div class="axis-key" aria-hidden="true"><i>X</i><i>Y</i><i>Z</i> <span>mm</span></div>
+                <div id="loader" role="status">Preparing source geometry…</div>
+              </div>
+              <div class="scene-settings">
+                <label class="field wide"><span>Section cut</span>
+                  <select id="section">
+                    <option value="off">Off · complete geometry</option><option value="a">A–A · spindle / Y = 0</option><option value="b">B–B · table / X = 160.33</option><option value="c">C–C · register / X = −25.5</option><option value="x">X cut · visible centre</option><option value="y">Y cut · visible centre</option><option value="z">Z cut · visible centre</option>
+                  </select>
+                </label>
+                <div class="slider-item wide">
+                  <div class="slider-head"><span>Exploded assembly</span><strong><output id="explodeOut">0%</output></strong></div>
+                  <input type="range" id="explode" min="0" max="100" value="0" aria-label="Exploded assembly percentage">
+                </div>
+                <button id="assemblyBtn" class="pill-btn" type="button">Full assembly</button>
+              </div>
+              <div class="footline"><span>Drag to orbit · wheel to zoom · right-drag to pan · click a face to query · keys 1–5 views, R fit, S section, P plane</span><b id="renderMode">Loading</b></div>
+            </div>
+          </div>
+
+          <aside class="control-col">
+            <div class="panel-card inspect">
+              <div class="control-section">
+                <div class="section-label">Inspector · position context</div>
+                <label class="field"><span>Position</span><select id="contextSel"></select></label>
+                <div class="btn-row">
+                  <button id="isolateBtn" class="pill-btn" type="button">Isolate position</button>
+                  <button id="frameBtn" class="pill-btn" type="button">Frame selection</button>
+                </div>
+                <label class="field" id="bodyField" hidden><span>Solid focus</span><select id="bodySel"></select></label>
+              </div>
+              <div class="control-section" id="recordDetail"></div>
+              <div class="control-section">
+                <div class="section-label">Source face query</div>
+                <label class="field"><span>STEP face (entity ID)</span><select id="faceSel" aria-label="Query a STEP face"></select></label>
+                <div id="faceDetail"></div>
+                <button id="draftBtn" class="text-btn" type="button">+ Author a face-linked draft</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="plate-card register">
+          <div class="plate-card-head">
+            <span class="plate-fig-label">FIG. 2 · CHARACTERISTIC REGISTER</span>
+            <div class="plate-head-controls">
+              <span id="registerCount" class="plate-fig-note"></span>
+              <label class="tool-field">Filter
+                <select id="registerFilter">
+                  <option value="all">All statuses</option><option value="specified">Source requirement</option><option value="reference">Reference</option><option value="review">Needs review</option><option value="draft">Local draft</option>
+                </select>
+              </label>
+              <button id="reviewSheetBtn" class="mini-btn" type="button">Review sheet ↓</button>
+            </div>
+          </div>
+          <p id="registerSubtitle" class="register-sub"></p>
+          <div id="recordList" class="record-grid"></div>
+        </div>
+      </section>
+
+      <!-- ============ 2 · PARTS & BOM ============ -->
+      <section class="view" id="view-bom" role="tabpanel">
+        <div class="plate-card">
+          <div class="plate-card-head">
+            <span class="plate-fig-label">FIG. 3 · ASSEMBLY BILL OF MATERIALS</span>
+            <button id="bomExport" class="mini-btn" type="button">Export BOM CSV ↓</button>
+          </div>
+          <div class="card-body">
+            <h2 class="plate-heading">21 positions, one assembly</h2>
+            <p class="plate-prose">Each row is one STEP occurrence. Quantities describe parts or kits in the published BOM; the number of modelled solids is listed separately. Mass is per position.</p>
+            <div class="filter-row">
+              <label class="field"><span>Find a position</span><input type="search" id="bomSearch" placeholder="Name, material, part number…"></label>
+              <label class="field"><span>Subsystem</span><select id="familySel"></select></label>
+              <span id="bomCount" class="plate-fig-note"></span>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Pos.</th><th>Part / specification</th><th>Qty / assembly</th><th class="num">Solids</th><th>Material</th><th class="num">Mass, g</th><th></th></tr></thead>
+              <tbody id="bomRows"></tbody>
+            </table>
+          </div>
+          <div class="footline"><span>Published total 4.608 kg · line masses are rounded · “Open” isolates the position in the 3D studio.</span></div>
+        </div>
+      </section>
+
+      <!-- ============ 3 · COVERAGE AUDIT ============ -->
+      <section class="view" id="view-audit" role="tabpanel">
+        <div class="plate-card">
+          <div class="plate-card-head">
+            <span class="plate-fig-label">FIG. 4 · FACE ASSOCIATION AUDIT</span>
+            <label class="tool-field">Scope <select id="auditScope"></select></label>
+          </div>
+          <div class="card-body">
+            <h2 class="plate-heading">What is actually defined?</h2>
+            <p class="plate-prose">Counts are distinct source faces, not PMI records. A reference, draft or disputed callout is not an approved tolerance. No blanket general tolerance has been applied.</p>
+            <div id="auditSummary"></div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Position</th><th class="num">Faces</th><th class="num">Specified</th><th class="num">Review</th><th class="num">Reference</th><th class="num">Draft only</th><th class="num">Unlinked</th></tr></thead>
+              <tbody id="auditRows"></tbody>
+            </table>
+          </div>
+          <div class="footline"><span>Priority for overlapping links: source requirement → review → reference → draft → unlinked. Component-only notes do not cover face area.</span></div>
+        </div>
+        <div class="plate-card">
+          <div class="plate-card-head">
+            <span class="plate-fig-label">LOG · OPEN DEFINITION ISSUES</span>
+            <span class="chip warn">REVIEW REQUIRED</span>
+          </div>
+          <div class="card-body"><div id="issueList" class="issue-stack"></div></div>
+        </div>
+      </section>
+
+      <!-- ============ 4 · DEFINITION & EXCHANGE ============ -->
+      <section class="view" id="view-exchange" role="tabpanel">
+        <div class="split-layout">
+          <div class="stage-col">
+            <div class="plate-card">
+              <div class="plate-card-head">
+                <span class="plate-fig-label">FIG. 5 · SEMANTIC EXCHANGE</span>
+                <span class="chip info">LOCAL SIDECAR</span>
+              </div>
+              <div class="card-body">
+                <h2 class="plate-heading">Geometry and meaning are separate</h2>
+                <p class="plate-prose">The published AP214 file carries the geometry and placements. This studio links structured characteristics to its actual source face IDs. It does not relabel the original as AP242.</p>
+                <label class="field"><span>Inspect a characteristic</span><select id="exchangeSel"></select></label>
+                <div class="preset-grid seg">
+                  <button id="semanticBtn" class="preset-btn" type="button" aria-pressed="true">Semantic record</button>
+                  <button id="graphicalBtn" class="preset-btn" type="button" aria-pressed="false">Graphical label only</button>
+                  <button id="apPreviewBtn" class="preset-btn" type="button" aria-pressed="false">AP242 mapping</button>
+                </div>
+                <pre id="exchangeCode" class="code-box"></pre>
+                <p id="exchangeHint" class="note"></p>
+                <div class="btn-row">
+                  <button id="jsonExport" class="pill-btn solid" type="button">Export semantic JSON ↓</button>
+                  <a id="stepExport" class="pill-btn" href="https://xallace.github.io/models/PLA-100-00-00_Gesamtbaugruppe.step" download="PLA-100-00-00_Gesamtbaugruppe.step">Original AP214 STEP ↓</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="control-col">
+            <div class="panel-card prose">
+              <div class="control-section">
+                <div class="section-label">Definition authority</div>
+                <h3 class="plate-subhead">ISO 16792 review practice <span class="chip not-verified">not verified</span></h3>
+                <p class="plate-prose">Saved orientations, explicit annotation planes and two-way geometry queries help a review. They do not establish a classification or a released model-only definition. This summary has not been checked against the standard text.</p>
+              </div>
+              <div class="control-section">
+                <h3 class="plate-subhead">General specification</h3>
+                <p class="plate-prose">The source title block lists ISO 22081 and ISO 2768-mK together. It gives no unambiguous general profile value or governing datum system, so unspecified surfaces stay unlinked. Background: <a href="https://xallace.github.io/iso22081-profile-lab/" target="_blank" rel="noopener noreferrer">TD-04 · ISO 22081 general specifications ↗</a></p>
+              </div>
+              <div class="control-section">
+                <h3 class="plate-subhead">Inspection handoff</h3>
+                <p class="plate-prose">Use the worksheet to review feature IDs, the intended characteristic and open questions. It is not an executable or validated CMM program.</p>
+                <button id="planExport" class="pill-btn" type="button">Inspection worksheet CSV ↓</button>
+              </div>
+              <div class="control-section">
+                <h3 class="plate-subhead">Local drafts</h3>
+                <p class="plate-prose">Drafts are kept apart from the source records and keyed to this STEP revision. They stay in this browser; export a backup to move them.</p>
+                <div class="btn-row">
+                  <button id="draftExport" class="pill-btn" type="button">Export drafts ↓</button>
+                  <label class="pill-btn file-label">Import drafts ↑<input id="draftImport" type="file" accept=".json,application/json"></label>
+                </div>
+                <p id="storeState" class="note"></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <div class="sources-footer-box provenance">
+          <p><strong>Sources.</strong> Project, drawing and geometry: Walter Lehn, <a href="https://xallace.github.io/pla-100.html">PLA-100 v3</a>, published assembly <a href="https://xallace.github.io/models/PLA-100-00-00_Gesamtbaugruppe.step">PLA-100-00-00_Gesamtbaugruppe.step</a> and <a href="https://xallace.github.io/models/pla100_manifest.json">v3 manifest</a>. Method lab: <a href="https://xallace.github.io/iso16792-mbd-lab/">ISO 16792 MBD Lab (TD-07)</a>. Related labs: <a href="https://xallace.github.io/iso5459-datum-lab/">datum systems (TD-02)</a>, <a href="https://xallace.github.io/iso14405-banana-shaft/">size and ISO 286 fits (TD-03)</a>, <a href="https://xallace.github.io/tolerance-stack-lab/">tolerance stack-up (TD-08)</a>. AP242 mapping guidance: <a href="https://www.mbx-if.org/home/wp-content/uploads/2024/06/rec_pracs_pmi_v41.pdf" target="_blank" rel="noopener noreferrer">CAx-IF Recommended Practices for PMI v4.1</a> <span class="chip not-verified">not verified</span></p>
+          <p>Source geometry: STEP AP214, millimetres, right-handed X/Y/Z, carriage pose X = 160.3269 mm. Face references are valid only for the unchanged source bytes. Display geometry is tessellated; cylinder radii and plane axes are read from the STEP file.</p>
+          <p><code id="hashLine"></code></p>
+          <p>Renderer: three.js r128 and OrbitControls (MIT), fflate (MIT), notices in <code>licenses/</code>. No CDN, telemetry or server; outside links open only when clicked.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Model checks: <code>node tests/verify.mjs</code> · tests the app's own data links and rules, not conformity with ISO 16792 or STEP AP242</span>
+      <span>PLA-100 Product Definition · review copy, not a manufacturing release · <a href="https://xallace.github.io" target="_blank" rel="noopener noreferrer">xallace.github.io</a></span>
+    </footer>
+  </div>
+
+  <dialog id="sheetDialog" aria-labelledby="sheetTitle">
+    <div class="dialog-head"><strong id="sheetTitle">Published source drawing · PLA-100 v3</strong><button id="sheetClose" class="pill-btn" type="button">Close ✕</button></div>
+    <div class="sheet-drawing"><img src="data/source-drawing.svg" alt="Published PLA-100 v3 source drawing with dimension callouts"></div>
+    <p class="note dialog-note">Source drawing, reproduced as published. Its callouts are evidence, not corrected dimensions.</p>
+  </dialog>
+
+  <dialog id="draftDialog" aria-labelledby="draftHeading">
+    <form id="draftForm">
+      <div class="dialog-head"><strong id="draftHeading">New local PMI draft</strong><button type="button" id="draftClose" class="pill-btn">Close ✕</button></div>
+      <div class="form-body">
+        <p class="plate-prose">Drafts attach to source faces but never change the published geometry or count as released tolerances.</p>
+        <label class="field"><span>Characteristic name</span><input id="draftName" maxlength="90" required placeholder="e.g. Guide mounting pad"></label>
+        <div class="form-pair">
+          <label class="field"><span>Type</span>
+            <select id="draftKind"><option value="surface_note">Surface note</option><option value="diameter_size">Diameter</option><option value="flatness">Flatness</option><option value="plane_offset">Plane offset</option><option value="position">Position</option><option value="parallelism">Parallelism</option></select>
+          </label>
+          <label class="field"><span>Value in mm (if applicable)</span><input id="draftValue" type="number" min="0" step="any"></label>
+        </div>
+        <label class="field"><span>Target face IDs, separated by commas</span><input id="draftFaces" required placeholder="#28518, #28525"></label>
+        <label class="field"><span>Datum references (optional)</span><input id="draftDatums" maxlength="60" placeholder="A, B"></label>
+        <label class="field"><span>Interpretation or review note</span><textarea id="draftNote" maxlength="1200" rows="3"></textarea></label>
+        <p id="draftError" class="warn-text" role="alert"></p>
+        <div class="btn-row">
+          <button type="submit" class="pill-btn solid">Save local draft</button>
+          <button type="button" id="deleteDraft" class="pill-btn" hidden>Delete this draft</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="vendor/fflate.min.js"></script>
+  <script src="data/catalog.js"></script>
+  <script src="data/mesh.js"></script>
+  <script src="model.js"></script>
+  <script src="viewer.js"></script>
+  <script src="app.js"></script>
+  <script src="/fonts/xallace-type.js" defer></script>
+</body>
+</html>

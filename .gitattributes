@@ -1,0 +1,3 @@
+* text=auto eol=lf
+data/*.js linguist-generated -diff
+vendor/** linguist-vendored -diff
